@@ -38,7 +38,10 @@ header[hidden]+nav{margin-top:var(--top)}
 .tabs{display:flex;gap:20px;margin-top:4px}
 .tabs button{padding:11px 0 5px;font-size:15px;font-weight:600;color:var(--soft);border-bottom:2px solid transparent}
 .tabs .on{color:#fff;border-color:var(--pink)}
-#msg{padding:0 20px;color:var(--pink)}
+#aviso{display:flex;align-items:center;padding:0 8px 0 20px;color:var(--pink)}
+#msg{flex:1;min-width:0}
+#cerrar{flex:none;width:44px;height:44px;padding:0;border:0;background:none;color:var(--pink);font-size:18px;line-height:1}
+#msg:empty+#cerrar{display:none}
 #list{list-style:none;margin:0;padding:4px 12px calc(env(safe-area-inset-bottom) + 310px)}
 li{border-radius:18px;display:flex;align-items:center}
 li>button:first-child{flex:1;min-width:0}
@@ -64,6 +67,19 @@ dialog::backdrop{background:#000a}
 #ql .pic{width:50px;height:50px}
 #ql .t{font-size:18px}
 #loop.on{color:var(--pink)}
+#ld{height:100vh;height:100dvh;max-height:none;border-radius:0;padding:0;overflow:hidden;color:#26101f;background:linear-gradient(#f0d5e600 90px,#f0d5e6 230px),url(papel.webp) 50% 0/104% auto no-repeat #f0d5e6}
+#ld[open]{display:flex;flex-direction:column}
+.ltop{flex:none;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:calc(var(--top) + 118px) 24px 12px}
+.ltop h2{font-size:36px;outline:0}
+.ltop p{margin:5px 0 0;font-size:16px;color:#6b3f59}
+#lx{flex:none;min-height:44px;padding:0 16px;border-radius:99px;background:#26101f;color:#fff;font-size:16px;font-weight:600}
+#ll{position:relative;flex:1;min-height:0;overflow:auto;padding:16px 20px 45vh;-webkit-mask:linear-gradient(#0000,#000 22px)}
+#ll button,#ll p{display:block;width:100%;margin:0;padding:8px 4px;text-align:left;font:700 26px/1.25 Titulos,sans-serif;letter-spacing:-.3px;color:#26101f}
+#ll button{opacity:.5;transition:opacity .2s}
+#ll button.on{opacity:1;color:#b3125f}
+#ll p{font-size:22px;padding:4px}
+#ll p.note{font:16px/1.35 -apple-system,system-ui,sans-serif;letter-spacing:0;color:#6b3f59;padding-bottom:14px}
+#lp{position:absolute;right:20px;bottom:calc(env(safe-area-inset-bottom) + 20px);width:68px;height:68px;border-radius:50%;background:#26101f;color:#fff;display:grid;place-items:center;box-shadow:0 4px 18px #26101f55}
 li.on{background:var(--card)}
 .song,.artist{display:flex;align-items:center;gap:15px;width:100%;padding:9px 10px;text-align:left}
 .song>div,.artist>div{flex:1;min-width:0}
@@ -126,7 +142,7 @@ footer{position:fixed;z-index:3;bottom:0;left:0;right:0;background:#17151d;borde
   <div class="tabs"><button id="tabS">Canciones</button><button id="tabA">Artistas</button><button id="tabF">Favoritas</button></div>
 </nav>
 <div id="top" hidden><button id="back">‹ Volver</button><div class="hero"><div class="pic" id="hi"></div><div><h2 id="ht"></h2><div class="a" id="hn"></div></div></div><button id="playall">▶&#xFE0E; Reproducir todo</button></div>
-<div id="msg" role="status"></div>
+<div id="aviso"><div id="msg" role="status"></div><button id="cerrar" type="button" aria-label="Cerrar aviso">✕</button></div>
 <ul id="list"></ul>
 <form id="login" hidden><img src="icon-512.png" alt=""><label for="code">Escribe tu código (solo la primera vez)</label><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Entrar</button></form>
 <footer id="player" hidden>
@@ -139,10 +155,11 @@ footer{position:fixed;z-index:3;bottom:0;left:0;right:0;background:#17151d;borde
     <button id="rep" class="mode" aria-label="Repetir canción" aria-pressed="false"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18H6.500A3.500 3.500 0 0 1 3 14.500v-6A3.500 3.500 0 0 1 6.500 5h11A3.500 3.500 0 0 1 21 8.500v6a3.500 3.500 0 0 1-3.500 3.500H13M15.500 15l-3 3 3 3"/></svg></button>
   </div>
   <div class="time"><span id="cur">0:00</span><input id="seek" type="range" min="0" max="1" step="any" value="0" aria-label="Posición"><span id="dur">0:00</span></div>
-  <div class="more"><button id="loop">Repetir un trozo</button><button id="showq">Cola</button></div>
+  <div class="more"><button id="loop">Repetir un trozo</button><button id="showl" hidden>Letra</button><button id="showq">Cola</button></div>
 </footer>
 <div id="toast" role="status" hidden></div>
 <dialog id="qd" aria-labelledby="qh"><div class="qtop"><h3 id="qh" tabindex="-1" autofocus style="outline:0">Cola</h3><button id="qx">Cerrar</button></div><div id="ql"></div></dialog>
+<dialog id="ld" aria-labelledby="lh"><div class="ltop"><div><h2 id="lh" tabindex="-1" autofocus></h2><p id="la"></p></div><button id="lx">Cerrar</button></div><div id="ll"></div><button id="lp" aria-label="Reproducir"><svg width="38" height="38" viewBox="0 0 24 24"><path id="lico" d="M7 4v16l13-8z"/></svg></button></dialog>
 <audio id="au" preload="auto"></audio>
 <script>
 const $=i=>document.getElementById(i), au=$('au');
@@ -197,6 +214,31 @@ function showCola(){
 }
 $('showq').onclick=()=>{$('qd').showModal();showCola();$('qd').scrollTop=0};
 $('qx').onclick=()=>$('qd').close(); $('qd').onclick=e=>{if(e.target===$('qd'))$('qd').close()};
+// Letra: líneas [segundo, texto]; sin segundo, se lee entera y no avanza sola
+let lk=null, li=-1, touched=0, lock=null;
+function showLyrics(){
+  const L=cur&&cur.letra||[]; $('showl').hidden=!L.length;
+  if(!$('ld').open||lk===cur) return;
+  lk=cur; li=-1; touched=0; $('lh').textContent=cur.title; $('la').textContent=cur.artist;
+  const timed=L.length&&L[0][0]!=null;
+  $('ll').replaceChildren(...(!L.length?[el('p','note','Esta canción va sin letra.')]:timed?L.map(([t,x])=>{const b=el('button','',x);b.onclick=()=>{touched=0;au.currentTime=t;follow()};return b}):[el('p','note','Esta letra todavía no avanza sola: deslízala con el dedo.'),...L.map(l=>el('p','',l[1]||'\u00a0'))]));
+  $('ll').scrollTop=0; follow();
+}
+function follow(){
+  const L=cur&&cur.letra; if(!$('ld').open||!L||!L.length||L[0][0]==null) return;
+  const t=(resume||au.currentTime)+.3; let i=-1; while(i+1<L.length&&L[i+1][0]<=t) i++;
+  const c=$('ll').children; if(i!==li){c[li]?.classList.remove('on');c[i]?.classList.add('on')}
+  if(i!==li||touched){
+    if(Date.now()-touched>4000){touched=0;const e=c[Math.max(i,0)];$('ll').scrollTo({top:e.offsetTop-$('ll').clientHeight*.28,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+    li=i;
+  }
+}
+// La pantalla no se apaga mientras se lee la letra
+const awake=async()=>{try{if($('ld').open&&!document.hidden&&!lock){lock=await navigator.wakeLock.request('screen');lock.onrelease=()=>lock=null;if(!$('ld').open)lock.release()}}catch{}};
+$('showl').onclick=()=>{$('ld').showModal();lk=null;showLyrics();awake()};
+$('lx').onclick=()=>$('ld').close(); $('ld').onclose=()=>{lock?.release()};
+for(const e of ['touchmove','wheel']) $('ll').addEventListener(e,()=>touched=Date.now(),{passive:true});
+$('lp').onclick=()=>toggle();
 // Favoritas: se guardan en el móvil por el nombre fijo de la canción (k), no por el audio
 let favs=JSON.parse(localStorage.getItem('favs')||'[]');
 const isFav=s=>favs.includes(s.k);
@@ -243,7 +285,7 @@ function render(){
   $('tabS').className=tab==='s'?'on':''; $('tabA').className=tab==='a'?'on':''; $('tabF').className=tab==='f'?'on':'';
   $('player').hidden=!cur;
   if(cur){$('now').textContent=cur.title;$('nowa').textContent=cur.artist;pic($('disc'),cur.mini);heart($('nowf'),cur)}
-  showCola();
+  showCola(); showLyrics();
 }
 $('q').oninput=()=>{render();scrollTo(0,0)};
 $('q').onkeydown=e=>{if(e.key==='Enter')$('q').blur()};
@@ -321,8 +363,10 @@ async function makeKey(code){
   const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('sandroneta:'+code.toUpperCase().replace(/[^A-Z0-9]/g,'')));
   return crypto.subtle.importKey('raw',h,'AES-GCM',false,['decrypt']);
 }
+let callado=false; // aviso cerrado a mitad de descarga: no repetirlo con cada canción
+$('cerrar').onclick=()=>{callado=syncing;$('msg').textContent=''};
 async function sync(){
-  if(!key||syncing) return; syncing=true;
+  if(!key||syncing) return; syncing=true; callado=false;
   try{
     const list=JSON.parse(new TextDecoder().decode(await dec(key,await get('lista.bin'))));
     const miss=list.filter(m=>!songs.some(s=>s.id===m.id)); let n=0;
@@ -331,7 +375,7 @@ async function sync(){
       if(s){
         if(Object.keys(m).some(k=>JSON.stringify(m[k])!==JSON.stringify(s[k]))){Object.assign(s,m);await done(store('readwrite').put(s));if(s===cur)meta()}
       }else{
-        $('msg').textContent='Descargando '+(++n)+' de '+miss.length+': '+m.title;
+        n++; if(!callado) $('msg').textContent='Descargando '+n+' de '+miss.length+': '+m.title;
         s={...m,blob:new Blob([await dec(key,await get('c/'+m.id+'.bin'))],{type:m.type})};
         await done(store('readwrite').put(s)); songs.push(s);
       }
@@ -350,7 +394,7 @@ $('login').onsubmit=async e=>{
   key=k; localStorage.setItem('codigo',$('code').value); $('msg').textContent=''; render();
   navigator.storage?.persist?.().catch(()=>{}); sync();
 };
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){sync();awake()}});
 addEventListener('online',sync);
 $('play').onclick=toggle; $('next').onclick=()=>step(1); $('prev').onclick=prev;
 const showMix=()=>{$('mix').classList.toggle('on',mix);$('mix').setAttribute('aria-pressed',mix)};
@@ -360,14 +404,15 @@ au.onended=()=>{if(B!=null){au.currentTime=A;au.play()}else if(repeat){au.curren
 au.onplay=au.onpause=()=>{
   document.body.classList.toggle('playing',!au.paused); if(au.paused) remember();
   $('ico').setAttribute('d',au.paused?'M7 4v16l13-8z':'M6 4h4.5v16H6zM13.5 4H18v16h-4.5z');
-  $('play').setAttribute('aria-label',au.paused?'Reproducir':'Pausa');
+  $('lico').setAttribute('d',$('ico').getAttribute('d'));
+  for(const b of ['play','lp']) $(b).setAttribute('aria-label',au.paused?'Reproducir':'Pausa');
 };
 au.ontimeupdate=au.onloadedmetadata=e=>{
   if(e.type==='loadedmetadata'){if(resume){au.currentTime=Math.min(resume,au.duration-1);resume=0} showLoop()}
   if(B!=null&&au.currentTime>=B) au.currentTime=A;
   if(!au.paused&&Math.abs(au.currentTime-saved)>3){saved=au.currentTime;remember()}
   $('dur').textContent=fmt(au.duration); if(dragging) return;
-  $('cur').textContent=fmt(au.currentTime);
+  $('cur').textContent=fmt(au.currentTime); follow();
   $('seek').max=isFinite(au.duration)?au.duration:1; $('seek').value=au.currentTime; bar();
 };
 const bar=()=>$('seek').style.setProperty('--p',100*$('seek').value/$('seek').max+'%');
