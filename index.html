@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#09080c">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="logo-180.png">
 <style>
 @font-face{font-family:Titulos;src:url(titulos.woff2) format('woff2');font-weight:400 800}
 @font-face{font-family:Mano;src:url(mano.woff2) format('woff2')}
@@ -132,6 +132,7 @@ li.on .t{color:var(--pink)}
 .bajo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px 8px}
 #hn{color:var(--soft);font-size:17px}
 #playall{background:#fff;color:#09080c;font-weight:700;border-radius:99px;padding:12px 22px}
+.copia{display:block;margin:26px auto 0;padding:13px 20px;border-radius:99px;background:var(--card);color:var(--text);font-size:15px;font-weight:600}
 #login{padding:24px;text-align:center}
 #login img{width:190px;height:190px;border-radius:20px;margin-bottom:24px}
 #login label{display:block;color:var(--soft)}
@@ -293,7 +294,7 @@ body.abierto{overflow:hidden}
 <div id="aviso"><div id="sello" aria-hidden="true"></div><div id="msg" role="status"></div><button id="cerrar" type="button" aria-label="Cerrar aviso"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><i id="barra"></i></div>
 <section id="ult" aria-labelledby="hu" hidden><h3 id="hu">Las últimas que has cantado</h3><div id="fila"></div></section>
 <ul id="list"></ul>
-<form id="login" hidden><img src="icon-512.png" alt=""><label for="code">Escribe tu código (solo la primera vez)</label><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Entrar</button></form>
+<form id="login" hidden><img src="logo-512.png" alt=""><label for="code">Escribe tu código o pega tu copia</label><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Entrar</button></form>
 <footer id="player" hidden>
   <div class="row"><div id="disc"><svg id="rot" viewBox="0 0 300 300" aria-hidden="true"><defs><linearGradient id="perla" x1="0" y1="0" x2="1" y2="1"><stop style="stop-color:var(--d1)"/><stop offset=".5" style="stop-color:var(--d2)"/><stop offset="1" style="stop-color:var(--d3)"/></linearGradient><radialGradient id="buje"><stop offset="0" stop-color="#1a0c15"/><stop offset=".38" stop-color="#332c36"/><stop offset=".75" stop-color="#85808a"/><stop offset="1" stop-color="#cbc6cf"/></radialGradient><radialGradient id="velo"><stop offset=".2" stop-color="#160810" stop-opacity=".3"/><stop offset="1" stop-color="#160810" stop-opacity=".48"/></radialGradient><clipPath id="cd"><circle cx="150" cy="150" r="148"/></clipPath></defs><circle cx="150" cy="150" r="150" fill="#f6f2f4"/><circle cx="150" cy="150" r="148" fill="url(#perla)"/><g class="cara"><image id="cara" x="2" y="2" width="296" height="296" preserveAspectRatio="xMidYMid slice" clip-path="url(#cd)"/><circle cx="150" cy="150" r="148" fill="url(#velo)"/></g><g class="lisa"><g fill="none" stroke="#2a1220"><circle cx="150" cy="150" r="140" stroke-width="1.1"/><circle cx="150" cy="150" r="42" stroke-width="1.1"/></g></g><g class="lisa buje"><circle cx="150" cy="150" r="30" fill="url(#buje)"/><path d="M164.0,150.0L177.0,150.0M162.9,155.4L174.9,160.3M159.9,159.9L169.1,169.1M155.4,162.9L160.3,174.9M150.0,164.0L150.0,177.0M144.6,162.9L139.7,174.9M140.1,159.9L130.9,169.1M137.1,155.4L125.1,160.3M136.0,150.0L123.0,150.0M137.1,144.6L125.1,139.7M140.1,140.1L130.9,130.9M144.6,137.1L139.7,125.1M150.0,136.0L150.0,123.0M155.4,137.1L160.3,125.1M159.9,140.1L169.1,130.9M162.9,144.6L174.9,139.7" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/><circle cx="150" cy="150" r="12" fill="#1a0c15"/><circle cx="150" cy="150" r="30" fill="none" stroke="#fff" stroke-opacity=".6"/></g><g class="lisa"><path fill="#2a1220" transform="translate(236 188) scale(0.12)" d="M0,-50C5,-14 14,-5 50,0C14,5 5,14 0,50C-5,14 -14,5 -50,0C-14,-5 -5,-14 0,-50Z"/><path fill="#2a1220" transform="translate(248 183) scale(0.06)" d="M0,-50C5,-14 14,-5 50,0C14,5 5,14 0,50C-5,14 -14,5 -50,0C-14,-5 -5,-14 0,-50Z"/><g id="tit"></g></g></svg></div><div><div id="now"></div><div id="nowa"></div></div><button id="comparte" aria-label="Compartir la canción"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.500M7.800 7.500L12 3.300l4.200 4.200M8 10.500H5.500v10h13v-10H16"/></svg></button><button id="nowf" class="fav"></button><button id="ml" class="mb" aria-label="Ver la letra" hidden>🎤</button><button id="mplay" class="mb" aria-label="Reproducir"><svg width="30" height="30" viewBox="0 0 24 24"><path id="mico" d="M7 4v16l13-8z"/></svg></button><button id="mnext" class="mb" aria-label="Siguiente"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M15.5 5H18v14h-2.5zM5 5v14l9.5-7z"/></svg></button><button id="mx" class="mb" aria-label="Cerrar reproductor"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button id="open" aria-label="Abrir el reproductor"></button></div>
   <button id="down" aria-label="Hacer pequeño el reproductor"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button><div class="vs" role="group" aria-label="Versión" hidden><button type="button">Karaoke</button><button type="button">Original</button></div><div id="line"></div>
@@ -528,6 +529,23 @@ $('ll').addEventListener('touchstart',para,{passive:true});
 $('lp').onclick=()=>toggle();
 // Favoritas: se guardan en el móvil por el nombre fijo de la canción (k), no por el audio
 let favs=JSON.parse(localStorage.getItem('favs')||'[]');
+// Copia para reinstalar la app: "CÓDIGO ~favoritas ~últimas". Se pega donde se pide el código
+const copia=()=>[localStorage.getItem('codigo')||'',favs.join(','),ult.join(',')].join('~');
+function filaCopia(){
+  const li=el('li'), b=el('button','copia','Copiar mis favoritas y mi código'); li.append(b);
+  b.onclick=async()=>{
+    const t=copia(); try{await navigator.clipboard.writeText(t);toast('Copiado. Pégalo en Notas')}
+    catch{try{await navigator.share({text:t})}catch(e){if(e.name!=='AbortError')toast('No se ha podido copiar')}}
+  };
+  return li;
+}
+function recupera(t){ // devuelve el código y repone lo demás
+  const [c,f,u]=t.trim().split('~'), l=x=>(x||'').split(',').map(y=>y.trim().toLowerCase()).filter(Boolean);
+  return {codigo:c.trim(),pon(){
+    if(f!=null){favs=[...new Set([...favs,...l(f)])];localStorage.setItem('favs',JSON.stringify(favs))}
+    if(u!=null&&!ult.length){ult=l(u).slice(0,8);localStorage.setItem('ultimas',JSON.stringify(ult))}
+  }};
+}
 const isFav=s=>favs.includes(s.k);
 function heart(b,s){
   const on=isFav(s); b.className=on?'fav on':'fav'; b.setAttribute('aria-pressed',on);
@@ -601,7 +619,7 @@ function render(){
     if(!rows.length) rows=[sec('No tienes nada con «'+$('q').value.trim()+'»')];
   }else if(tab==='f'&&songs.length){
     const l=songs.filter(isFav);
-    rodea($('hf'),'Favoritas'); rows=[...(l.length?l.map(s=>songRow(s,l)):[el('li','empty','Toca el corazón de una canción y la tendrás aquí.')])];
+    rodea($('hf'),'Favoritas'); rows=[...(l.length?l.map(s=>songRow(s,l)):[el('li','empty','Toca el corazón de una canción y la tendrás aquí.')]),filaCopia()];
   }else rows=!songs.length?[]:tab==='a'?[sec('Tus artistas',artists().length),...artists().map(artistRow)]:[cabeza(),...songs.map(s=>songRow(s,songs))];
   $('list').replaceChildren(...rows); ultimas(tab==='s'&&!artist&&!words.length);
   $('login').hidden=!!key; $('nav').hidden=!key||!!artist; $('top').hidden=!artist;
@@ -626,7 +644,7 @@ function meta(){
   if(!cur||!('mediaSession' in navigator)) return;
   const id=cur.cara?.id||null;
   if(id!==deQuien){const v=fotoBloqueo; fotoBloqueo=id?URL.createObjectURL(cur.cara.blob):null; deQuien=id; if(v) setTimeout(()=>URL.revokeObjectURL(v),5000)}
-  navigator.mediaSession.metadata=new MediaMetadata({title:cur.title,artist:cur.artist,artwork:[fotoBloqueo?{src:fotoBloqueo,sizes:'600x600',type:'image/webp'}:{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});
+  navigator.mediaSession.metadata=new MediaMetadata({title:cur.title,artist:cur.artist,artwork:[fotoBloqueo?{src:fotoBloqueo,sizes:'600x600',type:'image/webp'}:{src:'logo-512.png',sizes:'512x512',type:'image/png'}]});
 }
 // Todo síncrono: iOS exige esto para pasar de canción con la pantalla bloqueada
 const arranca=()=>au.play().catch(e=>{if(e.name==='NotAllowedError')di('Uy, no arranca','Toca el botón de reproducir.')});
@@ -785,10 +803,10 @@ async function sync(){
   }finally{syncing=false}
 }
 $('login').onsubmit=async e=>{
-  e.preventDefault(); const k=await makeKey($('code').value);
+  e.preventDefault(); const r=recupera($('code').value), k=await makeKey(r.codigo);
   try{const b=await get('lista.bin');try{await dec(k,b)}catch{di('Mmm, no es ese','Ese código no es correcto.');return}}
   catch{di('Sin conexión','Hace falta la primera vez.');return}
-  key=k; localStorage.setItem('codigo',$('code').value); di(); render();
+  key=k; localStorage.setItem('codigo',r.codigo); r.pon(); di(); render();
   navigator.storage?.persist?.().catch(()=>{}); sync();
 };
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){sync();awake()}});
@@ -832,7 +850,14 @@ open.onsuccess=async()=>{db=open.result;songs=await done(store('readonly').getAl
   const c=localStorage.getItem('codigo'); if(c) key=await makeKey(c);
   if(key) restore();
   render(); sync()};
-if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+// Se actualiza sola: al abrir o volver a la app busca versión nueva y la pone, nunca mientras suena algo o hay algo abierto
+if('serviceWorker' in navigator){
+  const sw=navigator.serviceWorker; let habia=!!sw.controller, reg=null, nueva=false, mirado=Date.now();
+  const pon=()=>{if(nueva&&au.paused&&!syncing&&!document.hidden&&!$('ld').open&&!$('qd').open&&!$('player').classList.contains('big')&&!$('q').value&&key){nueva=false;remember();location.reload()}};
+  sw.addEventListener('controllerchange',()=>{if(habia){nueva=true;pon()} habia=true}); setInterval(pon,1500);
+  sw.register('sw.js',{updateViaCache:'none'}).then(r=>reg=r).catch(()=>{});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&reg&&Date.now()-mirado>60000){mirado=Date.now();reg.update().catch(()=>{})}});
+}
 </script>
 </body>
 </html>
