@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>La Sandroneta</title>
+<title>Sandraoke</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="La Sandroneta">
+<meta name="apple-mobile-web-app-title" content="Sandraoke">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#09080c">
 <link rel="manifest" href="manifest.json">
@@ -285,7 +285,7 @@ body.abierto{overflow:hidden}
 </style>
 </head>
 <body>
-<header><h1>La Sandroneta</h1><div id="mano" aria-hidden="true"></div><h2 class="rotulo" id="hf"></h2></header>
+<header><h1>Sandraoke</h1><div id="mano" aria-hidden="true"></div><h2 class="rotulo" id="hf"></h2></header>
 <nav id="nav" hidden>
   <div class="find"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 1 0 4.2 12.6l5.1 5.1 1.4-1.4-5.1-5.1A7 7 0 0 0 10 3zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10z"/></svg><input id="q" type="text" inputmode="search" enterkeyhint="search" placeholder="¿Qué vas a cantar?" aria-label="Buscar canción o artista" autocomplete="off" autocorrect="off" spellcheck="false"><button id="clear" aria-label="Borrar búsqueda" hidden>✕</button></div>
   <div class="tabs"><button id="tabS">Canciones</button><button id="tabA">Artistas</button><button id="tabF">Favoritas</button></div>
@@ -339,7 +339,7 @@ const sort=()=>songs.sort((a,b)=>a.title.localeCompare(b.title,'es'));
 const pic=(x,s)=>{x.classList.toggle('foto',!!s.thumb);x.style.backgroundImage=s.thumb?'url(data:image/webp;base64,'+s.thumb+')':'url(b'+(s.mini||0)+'.webp)';return x};
 addEventListener('scroll',()=>document.body.classList.toggle('baja',scrollY>220),{passive:true});
 // Cabecera: tus títulos escritos a mano en diez huecos [x, y, ancho] (en % del ancho). Si hay más de diez, salen otros cada vez que se abre
-const HUECOS=[[4.3,13.2,18],[24.800,12.800,22.500],[47.900,14.900,36],[1.800,20.200,12.500],[41,19.800,30],[50.400,53.300,17],[5.100,57.100,19],[28.200,59.300,18],[48,61,29.500],[76.500,57.100,22]];
+const HUECOS=[[4.3,13.2,18],[24.800,12.800,22.500],[47.900,14.900,36],[69,49.600,19],[41,19.800,30],[50.400,53.300,17],[5.100,57.100,19],[28.200,59.300,18],[48,61,29.500],[76.500,57.100,22]];
 let mano='';
 function firma(){
   const now=songs.map(s=>s.k+s.title).join(); if(now===mano) return; mano=now;
@@ -452,7 +452,7 @@ function rotula(s,otra){
   if(foto) URL.revokeObjectURL(foto); foto=s.cara?URL.createObjectURL(s.cara.blob):null;
   $('rot').classList.toggle('foto',!!foto); {const [z,x,y]=s.disco||[1,.5,.5],c=$('cara'),l=300*z;c.setAttribute('width',l);c.setAttribute('height',l);c.setAttribute('x',150-l*x);c.setAttribute('y',150-l*y)} if(foto) $('cara').setAttribute('href',foto); else $('cara').removeAttribute('href');
   const d=Math.max(0,Math.min(songs.indexOf(s)-3,songs.length-7)), lista=songs.slice(d,d+7).map((x,i)=>String(d+i+1).padStart(2,'0')+'. '+x.title);
-  $('tit').replaceChildren(...lazo(s.title,true),...lazo(s.artist,false),...boli(lista,61,80,12),...boli(['La Sandroneta','karaoke en el coche',...s.tags,'prohibido no cantar'],239,78,14));
+  $('tit').replaceChildren(...lazo(s.title,true),...lazo(s.artist,false),...boli(lista,61,80,12),...boli(['Sandraoke','karaoke en el coche',...s.tags,'prohibido no cantar'],239,78,14));
 }
 Promise.all(['Lazo','Firma','Mano'].map(f=>document.fonts.load('20px '+f))).then(()=>{if(cur)rotula(cur,true);for(const e of [$('ht'),$('hf')])if(e.dataset.t)rodea(e,e.dataset.t,true)}).catch(()=>{});
 // Aviso. tipo: 'ok' (brillos, se va solo), 'baja' (disco girando y barra) o 'mal' (se queda hasta cerrarlo)
