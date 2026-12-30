@@ -17,9 +17,9 @@
 @font-face{font-family:Firma;src:url(firma.woff2) format('woff2')}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-:root{--bg:#09080c;--card:#1b1922;--text:#fff;--soft:#b8b4c6;--pink:#f6aac8;--teal:#35d3bf;--lila:#b9a2f2;--top:env(safe-area-inset-top)}
+:root{--bg:#09080c;--card:#1b1922;--text:#fff;--soft:#b8b4c6;--pink:#f6aac8;--teal:#35d3bf;--lila:#b9a2f2;--top:env(safe-area-inset-top);--aire:min(var(--top),24px)}
 body{margin:0;background:var(--bg);color:var(--text);font:18px/1.3 -apple-system,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
-body::before{content:'';position:fixed;top:0;left:0;right:0;height:var(--top);background:var(--bg);z-index:2;opacity:0}
+body::before{content:'';position:fixed;top:0;left:0;right:0;height:calc(var(--top) + var(--aire));background:var(--bg);z-index:2;opacity:0}
 body.baja::before{opacity:1}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 button:focus-visible{outline:3px solid var(--pink)}
@@ -28,12 +28,12 @@ h1,h2,h3{margin:0}
 h2{font:italic 700 40px/1 "Bodoni 72",Didot,"Bodoni MT",serif;letter-spacing:-.5px;overflow-wrap:anywhere}
 h3{font:800 28px/1.1 Titulos,sans-serif;letter-spacing:-.6px;display:flex;align-items:baseline;gap:10px}
 h3 span{font:400 16px -apple-system,system-ui,sans-serif;letter-spacing:0;color:var(--soft)}
-header{position:relative;height:calc(68.4vw + max(0px,var(--top) - 44px));max-height:440px;overflow:hidden;background:url(cabecera.webp) 50% 100%/100% auto no-repeat}
+header{position:relative;height:calc(68.4vw + min(8.5vw,max(0px,var(--top) - 14px)));max-height:440px;overflow:hidden;background:url(cabecera.webp) 50% 100%/100% auto no-repeat}
 h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #mano{position:absolute;left:0;right:0;bottom:0;height:68.4vw;font:3.1vw/1 Mano,cursive;color:#f2e6d9;opacity:.68}
 #mano span{position:absolute;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-nav{position:sticky;top:var(--top);z-index:1;background:var(--bg);padding:16px 20px 10px}
-header[hidden]+nav{margin-top:var(--top)}
+nav{position:sticky;top:calc(var(--top) + var(--aire));z-index:1;background:var(--bg);padding:16px 20px 10px}
+header[hidden]+nav{margin-top:calc(var(--top) + var(--aire))}
 .find{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:0 6px 0 14px;color:var(--soft)}
 .find:focus-within{outline:2px solid var(--pink)}
 #q{caret-color:var(--pink);flex:1;min-width:0;font:inherit;font-size:19px;color:#fff;background:none;border:0;outline:0;padding:14px 0}
@@ -84,11 +84,11 @@ dialog::backdrop{background:#000a}
 #loop.on{color:var(--pink)}
 #ld{height:100vh;height:100dvh;max-height:none;border-radius:0;padding:0;overflow:hidden;color:#26101f;background:linear-gradient(#f0d5e600 90px,#f0d5e6 230px),url(papel.webp) 50% 0/104% auto no-repeat #f0d5e6}
 #ld[open]{display:flex;flex-direction:column}
-.ltop{flex:none;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:calc(var(--top) + 118px) 24px 12px}
+.ltop{flex:none;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:calc(var(--top) + var(--aire) + 118px) 24px 12px}
 .ltop h2{font:400 36px/1.15 Firma,cursive;-webkit-text-stroke:1.1px currentColor;letter-spacing:0;padding-top:6px;outline:0}
 .ltop p{margin:5px 0 0;font-size:16px;color:#6b3f59}
 /* Volver, siempre arriba a la izquierda */
-#lx{position:absolute;left:12px;top:calc(var(--top) + 14px);min-height:44px;padding:0 16px 0 12px;border-radius:99px;background:#f0d5e6f2;color:#2a1220;font-size:18px;font-weight:600}
+#lx{position:absolute;left:12px;top:calc(var(--top) + var(--aire) + 14px);min-height:44px;padding:0 16px 0 12px;border-radius:99px;background:#f0d5e6f2;color:#2a1220;font-size:18px;font-weight:600}
 .qtop{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center}
 .qtop #qx{grid-area:1/1;justify-self:start}.qtop h3{grid-area:1/2}
 #ll{position:relative;flex:1;min-height:0;overflow:auto;padding:16px 20px 45vh;-webkit-mask:linear-gradient(#0000,#000 22px)}
@@ -121,14 +121,14 @@ li.on .t{color:var(--pink)}
 @keyframes eq{to{transform:scaleY(1)}}
 .sec{padding:18px 10px 8px}
 /* Papel rosa con estrellas: Favoritas y cada artista. El botón va debajo, nunca encima del nombre */
-.papel,header.favs{position:relative;height:calc(68.4vw + max(0px,var(--top) - 44px));max-height:440px;overflow:hidden;background:url(estrellas.webp) 50% 100%/100% auto no-repeat}
+.papel,header.favs{position:relative;height:calc(68.4vw + min(8.5vw,max(0px,var(--top) - 14px)));max-height:440px;overflow:hidden;background:url(estrellas.webp) 50% 100%/100% auto no-repeat}
 .favs #mano,header:not(.favs) .rotulo{display:none}
 .rotulo{position:absolute;left:50%;bottom:26.5vw;transform:translate(-50%,50%) rotate(-3deg);white-space:pre;font:400 11vw/1 Firma,cursive;-webkit-text-stroke:.35vw currentColor;letter-spacing:0;color:#2a1220;outline:0}
 .rotulo>span:not(.aro){position:absolute;line-height:0}
 .rotulo>span:not(.aro)::before{content:'';display:inline-block;height:1em}
 .rotulo .aro{inset:0}
 .rotulo .aro svg:first-child{stroke-width:3.4}
-#back{position:absolute;left:20px;top:calc(var(--top) + 14px);z-index:1;min-height:44px;padding:0 14px 0 0;color:#2a1220;font-weight:600}
+#back{position:absolute;left:20px;top:calc(var(--top) + var(--aire) + 14px);z-index:1;min-height:44px;padding:0 14px 0 0;color:#2a1220;font-weight:600}
 .bajo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px 8px}
 #hn{color:var(--soft);font-size:17px}
 #playall{background:#fff;color:#09080c;font-weight:700;border-radius:99px;padding:12px 22px}
@@ -179,7 +179,7 @@ footer:not(.big) #nowa{font-size:14px;color:#d9c3d0}
 .playing #mx,body:not(.playing) #mnext{display:none}
 #line{position:absolute;left:14px;right:14px;bottom:0;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--pink) var(--p,0%),#ffffff2e var(--p,0%))}
 .big :is(#open,.mb,#line){display:none}
-footer.big{top:0;border:0;border-radius:0;display:flex;flex-direction:column;justify-content:space-evenly;padding:calc(var(--top) + 52px) 26px calc(env(safe-area-inset-bottom) + 18px);background:linear-gradient(#6b2b50,#2a1220 52%,#09080c);animation:sube .28s cubic-bezier(.2,.8,.2,1)}
+footer.big{top:0;border:0;border-radius:0;display:flex;flex-direction:column;justify-content:space-evenly;padding:calc(var(--top) + var(--aire) + 52px) 26px calc(env(safe-area-inset-bottom) + 18px);background:linear-gradient(#6b2b50,#2a1220 52%,#09080c);animation:sube .28s cubic-bezier(.2,.8,.2,1)}
 footer.big[hidden]{display:none}
 @keyframes sube{from{transform:translateY(60%);opacity:.3}}
 .big .row{flex-wrap:wrap;gap:0 12px}
@@ -195,7 +195,7 @@ footer.big[hidden]{display:none}
 .more #showl{font-size:29px;line-height:1}
 .more #showq{color:#fff}
 #nq{position:absolute;top:3px;right:0;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--pink);color:#2a1220;font:700 13px/20px -apple-system,system-ui,sans-serif;text-align:center}
-#down{position:absolute;top:calc(var(--top) + 4px);left:14px;width:48px;height:48px;display:grid;place-items:center}
+#down{position:absolute;top:calc(var(--top) + var(--aire) + 10px);left:14px;width:48px;height:48px;display:grid;place-items:center}
 #down svg{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 @media (max-height:600px){.big #disc{width:28vh;height:28vh;margin:0 calc(50% - 14vh) 10px}.big #now{font-size:24px}}
 /* CD: agujero, aros y reflejo irisado encima de la textura de cada canción */
@@ -318,7 +318,7 @@ const sort=()=>songs.sort((a,b)=>a.title.localeCompare(b.title,'es'));
 
 // Miniatura: la portada; si la canción no tiene, su bola de discoteca
 const pic=(x,s)=>{x.classList.toggle('foto',!!s.thumb);x.style.backgroundImage=s.thumb?'url(data:image/webp;base64,'+s.thumb+')':'url(b'+(s.mini||0)+'.webp)';return x};
-addEventListener('scroll',()=>document.body.classList.toggle('baja',scrollY>200),{passive:true});
+addEventListener('scroll',()=>document.body.classList.toggle('baja',scrollY>220),{passive:true});
 // Cabecera: tus títulos escritos a mano en diez huecos [x, y, ancho] (en % del ancho). Si hay más de diez, salen otros cada vez que se abre
 const HUECOS=[[4.3,13.2,18],[24.800,12.800,22.500],[47.900,14.900,36],[1.800,20.200,12.500],[41,19.800,30],[50.400,53.300,17],[5.100,57.100,19],[28.200,59.300,18],[48,61,29.500],[76.500,57.100,22]];
 let mano='';
