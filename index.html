@@ -233,13 +233,17 @@ li:not(.sec):not(.empty){border-radius:12px}
 .sub .a{flex:0 1 auto;min-width:0}
 .sub .tag{flex:none;margin:2px 0 0;padding:0 6px;border-width:1px;font-size:11px;line-height:16px}
 .fav{width:44px;height:48px}
-#list li{position:relative;touch-action:pan-y}
+#list li{position:relative;isolation:isolate;touch-action:pan-y}
 #list li>button{position:relative;z-index:1;transform:translateX(calc(-1*var(--x,0px)))}
 /* Al arrastrar: un resplandor por debajo que se desvanece y el símbolo, sin caja */
 .mas{position:absolute;-webkit-mask:linear-gradient(#0000,#000 38%,#000 62%,#0000);mask:linear-gradient(#0000,#000 38%,#000 62%,#0000);z-index:0;right:-12px;top:0;bottom:0;width:240px;display:flex;align-items:center;justify-content:flex-end;padding-right:32px;pointer-events:none;color:var(--pink);opacity:0;background:linear-gradient(270deg,#f6aac83d,#f6aac81f 35%,#f6aac80a 70%,#f6aac800)}
 .va>.mas{opacity:var(--p,0)}
 .mas svg{width:23px;height:23px;transform:translateX(calc(10px*(1 - var(--p,0))));transition:transform .2s ease-out,color .2s}
-.ya>.mas svg{color:#fff;transform:scale(1.1)}
+.mas .ok{position:absolute;right:31px;color:var(--pink)}
+.mas .ok path{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24}
+.mas svg:first-child{transition:transform .2s ease-out,opacity .12s}
+.ya>.mas svg:first-child{opacity:0;transform:scale(.6)}
+.ya>.mas .ok path{stroke-dashoffset:0;transition:stroke-dashoffset .24s ease-out .04s}
 #list .suelta>button{transition:transform .32s cubic-bezier(.2,.9,.3,1)}
 .suelta>.mas{transition:opacity .28s ease-out}
 li .fav svg{width:22px;height:22px}
@@ -301,7 +305,7 @@ const store=m=>db.transaction('songs',m).objectStore('songs');
 // El audio se guarda una vez y no se reescribe: en iPhone, volver a guardar un audio ya guardado puede estropearlo.
 // Lo que cambia (título, letra, carátula) va en otra base, 'datos'.
 let bd=null; const datos=m=>bd.transaction('datos',m).objectStore('datos');
-const META=['k','title','artist','artists','tags','mini','letra','foto','thumb','caras','type'];
+const META=['k','title','artist','artists','tags','mini','letra','foto','thumb','caras','type','disco'];
 const apunta=(s,buf)=>bd?done(datos('readwrite').put({id:s.id,...Object.fromEntries(META.filter(k=>k in s).map(k=>[k,s[k]])),cara:s.cara?{id:s.cara.id,buf:s.cara.buf}:null})):0;
 const caratula=(id,buf)=>({id,buf,blob:new Blob([buf],{type:'image/webp'})});
 const sana=async b=>{try{return !!b&&b.size>1000&&(await b.slice(0,16).arrayBuffer()).byteLength===16&&(await b.slice(-16).arrayBuffer()).byteLength===16}catch{return false}};
@@ -326,6 +330,8 @@ function firma(){
   const now=songs.map(s=>s.k+s.title).join(); if(now===mano) return; mano=now;
   const l=songs.map((s,i)=>[i+1+' '+s.title,Math.random()]).sort((a,b)=>a[1]-b[1]).slice(0,10).map(x=>x[0]).sort((a,b)=>b.length-a.length);
   $('mano').replaceChildren(...[...HUECOS].sort((a,b)=>b[2]-a[2]).slice(0,l.length).map(([x,y,w],i)=>{const e=el('span','',l[i]);e.style.cssText='left:'+x+'vw;top:'+y+'vw;max-width:'+w+'vw';return e}));
+  // los que no caben se escriben un poco más pequeños
+  document.fonts.load('12px Mano').then(()=>{for(const e of $('mano').children){const w=e.clientWidth,t=e.scrollWidth;if(w&&t>w)e.style.fontSize=(3.1*Math.max(.7,w/t*.97)).toFixed(2)+'vw'}}).catch(()=>{});
 }
 const plain=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const who=s=>s.artists||[s.artist];
@@ -340,23 +346,23 @@ const inCola=()=>cola.map(k=>songs.find(s=>s.k===k)).filter(Boolean);
 function saveCola(){localStorage.setItem('cola',JSON.stringify(cola));showCola()}
 function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,2200)}
 function encola(s){
-  if(!cur){load(s,0);base=s;render();toast(s.title+' está lista: dale al play');return}
-  cola.push(s.k); saveCola(); const n=inCola().length;
-  toast(n===1?s.title+' sonará después':s.title+' añadida a la cola ('+n+')');
+  if(!cur){load(s,0);base=s;setTimeout(render,780);return}  // sin nada sonando queda lista en el reproductor
+  cola.push(s.k); saveCola();
 }
 // Arrastrar una canción a la izquierda la añade a la cola
 function arrastra(li,s){
   const TOPE=70; let x0=null,y0=0,dx=0,va=false; const m=el('span','mas'); m.setAttribute('aria-hidden','true');
-  m.innerHTML='<svg width="25" height="25" viewBox="0 0 24 24"><path d="M4 6h16M4 12h9M4 18h9M18 12.500v7M14.500 16h7"/></svg>'; li.append(m);
+  m.innerHTML='<svg width="25" height="25" viewBox="0 0 24 24"><path d="M4 6h16M4 12h9M4 18h9M18 12.500v7M14.500 16h7"/></svg><svg class="ok" viewBox="0 0 24 24"><path d="M4.500 12.500l5 5L19.500 7"/></svg>'; li.append(m); let vuelve=0;
   const pon=x=>li.style.setProperty('--x',x.toFixed(1)+'px');
   li.addEventListener('touchstart',e=>{const t=e.touches[0];x0=e.touches.length>1?null:t.clientX;y0=t.clientY;dx=0;va=false},{passive:true});
   li.addEventListener('touchmove',e=>{
     if(x0==null) return; const t=e.touches[0]; dx=x0-t.clientX; const dy=Math.abs(t.clientY-y0);
-    if(!va){if(Math.abs(dx)<8&&dy<8)return; if(dx<=0||dy>dx){x0=null;return} va=true;x0-=8;dx-=8;li.classList.add('va')}
+    if(!va){if(Math.abs(dx)<8&&dy<8)return; if(dx<=0||dy>dx){x0=null;return} va=true;x0-=8;dx-=8;clearTimeout(vuelve);li.classList.remove('suelta','ya');li.classList.add('va')}
     if(e.cancelable) e.preventDefault(); const x=Math.max(0,dx); pon(x>TOPE?TOPE+(x-TOPE)*.3:x); li.style.setProperty('--p',Math.min(1,x/TOPE).toFixed(2)); li.classList.toggle('ya',x>=TOPE);
   },{passive:false});
-  const fin=ok=>{if(!va){x0=null;return} const si=ok&&li.classList.contains('ya'); x0=null;va=false; li.classList.add('suelta'); li.classList.remove('va'); pon(0);
-    setTimeout(()=>{li.classList.remove('suelta','ya');li.style.removeProperty('--x')},340); if(si) encola(s)};
+  // Al soltar: si se ha añadido, el check se queda un momento y luego la fila vuelve
+  const cierra=()=>{li.classList.add('suelta');li.classList.remove('va');pon(0);vuelve=setTimeout(()=>{li.classList.remove('suelta','ya');li.style.removeProperty('--x')},340)};
+  const fin=ok=>{if(!va){x0=null;return} const si=ok&&li.classList.contains('ya'); x0=null;va=false; if(si){encola(s);vuelve=setTimeout(cierra,420)} else cierra()};
   li.addEventListener('touchend',()=>fin(true)); li.addEventListener('touchcancel',()=>fin(false));
 }
 function showCola(){
@@ -429,7 +435,7 @@ function rotula(s,otra){
   if(rotulo===s&&!otra) return; rotulo=s;
   const [h,v,luz]=TONOS[(s.mini||0)%24]; [5,0,-5].forEach((x,i)=>$('rot').style.setProperty('--d'+(i+1),`hsl(${h} ${v}% ${Math.min(95,luz+x)}%)`));
   if(foto) URL.revokeObjectURL(foto); foto=s.cara?URL.createObjectURL(s.cara.blob):null;
-  $('rot').classList.toggle('foto',!!foto); if(foto) $('cara').setAttribute('href',foto); else $('cara').removeAttribute('href');
+  $('rot').classList.toggle('foto',!!foto); {const [z,x,y]=s.disco||[1,.5,.5],c=$('cara'),l=300*z;c.setAttribute('width',l);c.setAttribute('height',l);c.setAttribute('x',150-l*x);c.setAttribute('y',150-l*y)} if(foto) $('cara').setAttribute('href',foto); else $('cara').removeAttribute('href');
   const d=Math.max(0,Math.min(songs.indexOf(s)-3,songs.length-7)), lista=songs.slice(d,d+7).map((x,i)=>String(d+i+1).padStart(2,'0')+'. '+x.title);
   $('tit').replaceChildren(...lazo(s.title,true),...lazo(s.artist,false),...boli(lista,61,80,12),...boli(['La Sandroneta','karaoke en el coche',...s.tags,'prohibido no cantar'],239,78,14));
 }
