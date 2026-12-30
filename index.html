@@ -234,11 +234,11 @@ li:not(.sec):not(.empty){border-radius:12px}
 .sub .tag{flex:none;margin:2px 0 0;padding:0 6px;border-width:1px;font-size:11px;line-height:16px}
 .fav{width:44px;height:48px}
 #list li{position:relative;touch-action:pan-y}
-#list li>button{position:relative;z-index:1;transform:translateX(var(--x,0))}
+#list li>button{position:relative;z-index:1;transform:translateX(calc(-1*var(--x,0px)))}
 /* Al arrastrar: un resplandor por debajo que se desvanece y el símbolo, sin caja */
-.mas{position:absolute;-webkit-mask:linear-gradient(#0000,#000 38%,#000 62%,#0000);mask:linear-gradient(#0000,#000 38%,#000 62%,#0000);z-index:0;left:-12px;top:0;bottom:0;width:240px;display:flex;align-items:center;padding-left:32px;pointer-events:none;color:var(--pink);opacity:0;background:linear-gradient(90deg,#f6aac83d,#f6aac81f 35%,#f6aac80a 70%,#f6aac800)}
+.mas{position:absolute;-webkit-mask:linear-gradient(#0000,#000 38%,#000 62%,#0000);mask:linear-gradient(#0000,#000 38%,#000 62%,#0000);z-index:0;right:-12px;top:0;bottom:0;width:240px;display:flex;align-items:center;justify-content:flex-end;padding-right:32px;pointer-events:none;color:var(--pink);opacity:0;background:linear-gradient(270deg,#f6aac83d,#f6aac81f 35%,#f6aac80a 70%,#f6aac800)}
 .va>.mas{opacity:var(--p,0)}
-.mas svg{width:23px;height:23px;transform:translateX(calc(-10px*(1 - var(--p,0))));transition:transform .2s ease-out,color .2s}
+.mas svg{width:23px;height:23px;transform:translateX(calc(10px*(1 - var(--p,0))));transition:transform .2s ease-out,color .2s}
 .ya>.mas svg{color:#fff;transform:scale(1.1)}
 #list .suelta>button{transition:transform .32s cubic-bezier(.2,.9,.3,1)}
 .suelta>.mas{transition:opacity .28s ease-out}
@@ -328,15 +328,15 @@ function encola(s){
   cola.push(s.k); saveCola(); const n=inCola().length;
   toast(n===1?s.title+' sonará después':s.title+' añadida a la cola ('+n+')');
 }
-// Arrastrar una canción a la derecha la añade a la cola
+// Arrastrar una canción a la izquierda la añade a la cola
 function arrastra(li,s){
   const TOPE=70; let x0=null,y0=0,dx=0,va=false; const m=el('span','mas'); m.setAttribute('aria-hidden','true');
   m.innerHTML='<svg width="25" height="25" viewBox="0 0 24 24"><path d="M4 6h16M4 12h9M4 18h9M18 12.500v7M14.500 16h7"/></svg>'; li.append(m);
   const pon=x=>li.style.setProperty('--x',x.toFixed(1)+'px');
   li.addEventListener('touchstart',e=>{const t=e.touches[0];x0=e.touches.length>1?null:t.clientX;y0=t.clientY;dx=0;va=false},{passive:true});
   li.addEventListener('touchmove',e=>{
-    if(x0==null) return; const t=e.touches[0]; dx=t.clientX-x0; const dy=Math.abs(t.clientY-y0);
-    if(!va){if(Math.abs(dx)<8&&dy<8)return; if(dx<=0||dy>dx){x0=null;return} va=true;x0+=8;dx-=8;li.classList.add('va')}
+    if(x0==null) return; const t=e.touches[0]; dx=x0-t.clientX; const dy=Math.abs(t.clientY-y0);
+    if(!va){if(Math.abs(dx)<8&&dy<8)return; if(dx<=0||dy>dx){x0=null;return} va=true;x0-=8;dx-=8;li.classList.add('va')}
     if(e.cancelable) e.preventDefault(); const x=Math.max(0,dx); pon(x>TOPE?TOPE+(x-TOPE)*.3:x); li.style.setProperty('--p',Math.min(1,x/TOPE).toFixed(2)); li.classList.toggle('ya',x>=TOPE);
   },{passive:false});
   const fin=ok=>{if(!va){x0=null;return} const si=ok&&li.classList.contains('ya'); x0=null;va=false; li.classList.add('suelta'); li.classList.remove('va'); pon(0);
