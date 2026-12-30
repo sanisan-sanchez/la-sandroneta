@@ -35,13 +35,13 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 nav{position:sticky;top:var(--top);z-index:1;background:var(--bg);padding:16px 20px 10px}
 header[hidden]+nav{margin-top:var(--top)}
 .find{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:0 6px 0 14px;color:var(--soft)}
-.find:focus-within{outline:2px solid var(--teal)}
-#q{flex:1;min-width:0;font:inherit;font-size:19px;color:#fff;background:none;border:0;outline:0;padding:14px 0}
+.find:focus-within{outline:2px solid var(--pink)}
+#q{caret-color:var(--pink);flex:1;min-width:0;font:inherit;font-size:19px;color:#fff;background:none;border:0;outline:0;padding:14px 0}
 #q::placeholder{color:var(--soft)}
 #clear{width:44px;height:48px}
-.tabs{display:flex;gap:20px;margin-top:4px}
-.tabs button{padding:11px 0 5px;font-size:15px;font-weight:600;color:var(--soft);border-bottom:2px solid transparent}
-.tabs .on{color:#fff;border-color:var(--pink)}
+.tabs{display:flex;gap:8px;margin-top:12px}
+.tabs button{min-height:44px;padding:0 clamp(12px,4.1vw,16px);border-radius:99px;font-size:15px;font-weight:600;color:var(--text);background:var(--card);white-space:nowrap}
+.tabs .on{color:#2a1220;background:var(--pink)}
 /* Aviso: un ticket rosa con su resguardo para cerrarlo */
 #aviso{position:relative;display:flex;align-items:center;gap:13px;margin:10px 16px 4px;padding:12px 0 12px 14px;min-height:78px;border-radius:14px;color:#2a1220;background:linear-gradient(100deg,#f8d3e1,#f6b3cd);animation:pop .45s cubic-bezier(.2,1.5,.4,1);
 --m:radial-gradient(circle 8px at calc(100% - 54px) 0,#0000 7.5px,#000 8px),radial-gradient(circle 8px at calc(100% - 54px) 100%,#0000 7.5px,#000 8px);-webkit-mask:var(--m);mask:var(--m);-webkit-mask-composite:source-in;mask-composite:intersect}
@@ -247,6 +247,21 @@ li .fav svg{width:22px;height:22px}
 .sec{padding:14px 8px 6px}
 .sec h3{font-size:24px}
 body.abierto{overflow:hidden}
+/* Inicio: últimas cantadas y botones de reproducir */
+#ult{padding:12px 0 2px}
+#ult h3{padding:0 20px 10px;font-size:20px}
+#fila{display:flex;gap:12px;overflow-x:auto;padding:0 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#fila::-webkit-scrollbar{display:none}
+#fila button{flex:none;width:112px;text-align:left}
+#fila i{display:block;width:112px;height:112px;border-radius:12px;background:center/cover}
+#fila b{display:block;margin-top:7px;font:700 14px/1.25 Titulos,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fila .on b{color:var(--pink)}
+.sec.ini{display:flex;align-items:center;justify-content:space-between;padding-top:12px}
+.acc{display:flex;align-items:center;gap:6px}
+@media (max-width:350px){.sec.ini h3{font-size:20px;gap:7px}.acc{gap:0}}
+#list .acc button{flex:none;display:grid;place-items:center;transform:none}
+#todasmix{width:48px;height:48px;color:#d9c3d0}
+#todas{width:46px;height:46px;border-radius:50%;background:var(--pink);color:#2a1220}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -258,6 +273,7 @@ body.abierto{overflow:hidden}
 </nav>
 <div id="top" hidden><div class="papel"><button id="back">‹ Volver</button><h2 class="rotulo" id="ht"></h2></div><div class="bajo"><div id="hn"></div><button id="playall">▶&#xFE0E; Reproducir todo</button></div></div>
 <div id="aviso"><div id="sello" aria-hidden="true"></div><div id="msg" role="status"></div><button id="cerrar" type="button" aria-label="Cerrar aviso"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><i id="barra"></i></div>
+<section id="ult" aria-labelledby="hu" hidden><h3 id="hu">Las últimas que has cantado</h3><div id="fila"></div></section>
 <ul id="list"></ul>
 <form id="login" hidden><img src="icon-512.png" alt=""><label for="code">Escribe tu código (solo la primera vez)</label><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Entrar</button></form>
 <footer id="player" hidden>
@@ -368,7 +384,7 @@ const pl=$('player');
 function big(on){
   if(on===pl.classList.contains('big')) return;
   pl.classList.toggle('big',on); pl.style.transform=''; document.body.classList.toggle('abierto',on);
-  for(const e of [document.querySelector('header'),$('nav'),$('top'),$('aviso'),$('list')]) if(e) e.inert=on;
+  for(const e of [document.querySelector('header'),$('nav'),$('top'),$('aviso'),$('ult'),$('list')]) if(e) e.inert=on;
 }
 $('open').onclick=()=>big(true); $('down').onclick=()=>big(false);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))big(false)});
@@ -528,6 +544,30 @@ function rodea(e,t,otra){
   e.replaceChildren(...l.map((o,n)=>{const q=el('span','',o.x);q.style.cssText='left:'+(px+(W-(o.i+o.d)*z)/2+o.i*z).toFixed(2)+'vw;top:'+(py+1.3+l[0].s*z+n*paso-z).toFixed(2)+'vw';return q}),c);
 }
 function go(a){artist=a;render();scrollTo(0,0)}
+// Últimas cantadas: entra la que lleve 15 segundos sonando
+let ult=[]; try{ult=JSON.parse(localStorage.getItem('ultimas'))||[]}catch{} let oida=null, seg=0, tAnt=0, pintadas='';
+function oye(){
+  if(!cur||au.paused) return; if(oida!==cur){oida=cur;seg=0;tAnt=au.currentTime}
+  const d=au.currentTime-tAnt; tAnt=au.currentTime; if(d>0&&d<2) seg+=d;
+  if(seg>=15&&ult[0]!==cur.k){ult=[cur.k,...ult.filter(k=>k!==cur.k)].slice(0,8);localStorage.setItem('ultimas',JSON.stringify(ult))}
+}
+const portadas=new Map();
+function ultimas(ver){
+  const l=ver?ult.map(k=>songs.find(s=>s.k===k)).filter(Boolean):[]; $('ult').hidden=!l.length; if(!l.length) return;
+  const f=$('fila'), firma=l.map(s=>s.id+(s.cara?.id||'')+s.title).join();
+  if(firma!==pintadas){pintadas=firma; f.replaceChildren(...l.map(s=>{
+    const b=el('button'),i=el('i'),c=s.cara; b.setAttribute('aria-label','Reproducir '+s.title); b.dataset.id=s.id;
+    if(c){if(!portadas.has(c.id))portadas.set(c.id,URL.createObjectURL(c.blob)); i.style.backgroundImage='url('+portadas.get(c.id)+')'}else pic(i,s);
+    b.append(i,el('b','',s.title)); b.onclick=()=>play(s,songs); return b}));f.scrollLeft=0}
+  for(const b of f.children) b.className=cur&&b.dataset.id===cur.id?'on':'';
+}
+const mezcla=on=>{mix=on;order=[];localStorage.setItem('mix',on?1:0);showMix()};
+function cabeza(){
+  const h=sec('Tus canciones',songs.length), a=el('div','acc'), m=el('button'), t=el('button'); h.classList.add('ini');
+  m.id='todasmix'; m.setAttribute('aria-label','Reproducir todas mezcladas'); m.append($('mix').querySelector('svg').cloneNode(true)); m.onclick=()=>{mezcla(true);play(songs[Math.floor(Math.random()*songs.length)],songs)};
+  t.id='todas'; t.setAttribute('aria-label','Reproducir todas'); t.innerHTML='<svg width="26" height="26" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'; t.onclick=()=>{mezcla(false);play(songs[0],songs)};
+  a.append(m,t); h.append(a); return h;
+}
 function render(){
   if(artist&&!by(artist).length) artist=null;
   const words=plain($('q').value).split(/\s+/).filter(Boolean), hit=t=>words.every(w=>plain(t).includes(w));
@@ -542,8 +582,8 @@ function render(){
   }else if(tab==='f'&&songs.length){
     const l=songs.filter(isFav);
     rodea($('hf'),'Favoritas'); rows=[...(l.length?l.map(s=>songRow(s,l)):[el('li','empty','Toca el corazón de una canción y la tendrás aquí.')])];
-  }else rows=!songs.length?[]:tab==='a'?[sec('Tus artistas',artists().length),...artists().map(artistRow)]:[sec('Tus canciones',songs.length),...songs.map(s=>songRow(s,songs))];
-  $('list').replaceChildren(...rows);
+  }else rows=!songs.length?[]:tab==='a'?[sec('Tus artistas',artists().length),...artists().map(artistRow)]:[cabeza(),...songs.map(s=>songRow(s,songs))];
+  $('list').replaceChildren(...rows); ultimas(tab==='s'&&!artist&&!words.length);
   $('login').hidden=!!key; $('nav').hidden=!key||!!artist; $('top').hidden=!artist;
   document.querySelector('header').className=tab==='f'&&songs.length?'favs':'';
   document.querySelector('header').hidden=!!artist||words.length>0;
@@ -711,6 +751,7 @@ au.onplay=au.onpause=()=>{
 au.ontimeupdate=au.onloadedmetadata=e=>{
   if(e.type==='loadedmetadata'){if(resume){au.currentTime=Math.min(resume,au.duration-1);resume=0} showLoop()}
   if(B!=null&&au.currentTime>=B) au.currentTime=A;
+  oye();
   if(!au.paused&&Math.abs(au.currentTime-saved)>3){saved=au.currentTime;remember()}
   $('dur').textContent=fmt(au.duration); if(dragging) return;
   $('cur').textContent=fmt(au.currentTime); follow();
