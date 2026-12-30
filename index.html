@@ -28,12 +28,15 @@ h1,h2,h3{margin:0}
 h2{font:italic 700 40px/1 "Bodoni 72",Didot,"Bodoni MT",serif;letter-spacing:-.5px;overflow-wrap:anywhere}
 h3{font:800 28px/1.1 Titulos,sans-serif;letter-spacing:-.6px;display:flex;align-items:baseline;gap:10px}
 h3 span{font:400 16px -apple-system,system-ui,sans-serif;letter-spacing:0;color:var(--soft)}
-header{position:relative;height:calc(68.4vw + min(8.5vw,max(0px,var(--top) - 14px)));max-height:440px;overflow:hidden;background:url(cabecera.webp) 50% 100%/100% auto no-repeat}
+/* La foto se queda quieta y la hoja (buscador y lista) sube por encima */
+header{position:sticky;top:0;height:calc(68.4vw + min(8.5vw,max(0px,var(--top) - 14px)));max-height:440px;overflow:hidden;background:url(cabecera.webp) 50% 100%/100% auto no-repeat}
 h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #mano{position:absolute;left:0;right:0;bottom:0;height:68.4vw;font:3.1vw/1 Mano,cursive;color:#f2e6d9;opacity:.68}
 #mano span{position:absolute;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-nav{position:sticky;top:calc(var(--top) + var(--aire));z-index:1;background:var(--bg);padding:16px 20px 10px}
-header[hidden]+nav{margin-top:calc(var(--top) + var(--aire))}
+#hoja{position:relative;z-index:1;background:var(--bg);border-radius:22px 22px 0 0}
+nav{border-radius:22px 22px 0 0;position:sticky;top:calc(var(--top) + var(--aire));z-index:1;background:var(--bg);padding:16px 20px 10px}
+.baja nav{border-radius:0}
+header[hidden]+#hoja>nav{margin-top:calc(var(--top) + var(--aire))}
 .find{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:0 6px 0 14px;color:var(--soft)}
 .find:focus-within{outline:2px solid var(--pink)}
 #q{caret-color:var(--pink);flex:1;min-width:0;font:inherit;font-size:19px;color:#fff;background:none;border:0;outline:0;padding:14px 0}
@@ -121,7 +124,8 @@ li.on .t{color:var(--pink)}
 @keyframes eq{to{transform:scaleY(1)}}
 .sec{padding:18px 10px 8px}
 /* Papel rosa con estrellas: Favoritas y cada artista. El botón va debajo, nunca encima del nombre */
-.papel,header.favs{position:relative;height:calc(68.4vw + min(8.5vw,max(0px,var(--top) - 14px)));max-height:440px;overflow:hidden;background:url(estrellas.webp) 50% 100%/100% auto no-repeat}
+.papel{position:relative}
+.papel,header.favs{height:calc(68.4vw + min(8.5vw,max(0px,var(--top) - 14px)));max-height:440px;overflow:hidden;background:url(estrellas.webp) 50% 100%/100% auto no-repeat}
 .favs #mano,header:not(.favs) .rotulo{display:none}
 .rotulo{position:absolute;left:50%;bottom:26.5vw;transform:translate(-50%,50%) rotate(-3deg);white-space:pre;font:400 11vw/1 Firma,cursive;-webkit-text-stroke:.35vw currentColor;letter-spacing:0;color:#2a1220;outline:0}
 .rotulo>span:not(.aro){position:absolute;line-height:0}
@@ -286,6 +290,7 @@ body.abierto{overflow:hidden}
 </head>
 <body>
 <header><h1>Sandraoke</h1><div id="mano" aria-hidden="true"></div><h2 class="rotulo" id="hf"></h2></header>
+<div id="hoja">
 <nav id="nav" hidden>
   <div class="find"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 1 0 4.2 12.6l5.1 5.1 1.4-1.4-5.1-5.1A7 7 0 0 0 10 3zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10z"/></svg><input id="q" type="text" inputmode="search" enterkeyhint="search" placeholder="¿Qué vas a cantar?" aria-label="Buscar canción o artista" autocomplete="off" autocorrect="off" spellcheck="false"><button id="clear" aria-label="Borrar búsqueda" hidden>✕</button></div>
   <div class="tabs"><button id="tabS">Canciones</button><button id="tabA">Artistas</button><button id="tabF">Favoritas</button></div>
@@ -294,6 +299,7 @@ body.abierto{overflow:hidden}
 <div id="aviso"><div id="sello" aria-hidden="true"></div><div id="msg" role="status"></div><button id="cerrar" type="button" aria-label="Cerrar aviso"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><i id="barra"></i></div>
 <section id="ult" aria-labelledby="hu" hidden><h3 id="hu">Las últimas que has cantado</h3><div id="fila"></div></section>
 <ul id="list"></ul>
+</div>
 <form id="login" hidden><img src="logo-512.png" alt=""><label for="code">Escribe tu código o pega tu copia</label><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Entrar</button></form>
 <footer id="player" hidden>
   <div class="row"><div id="disc"><svg id="rot" viewBox="0 0 300 300" aria-hidden="true"><defs><linearGradient id="perla" x1="0" y1="0" x2="1" y2="1"><stop style="stop-color:var(--d1)"/><stop offset=".5" style="stop-color:var(--d2)"/><stop offset="1" style="stop-color:var(--d3)"/></linearGradient><radialGradient id="buje"><stop offset="0" stop-color="#1a0c15"/><stop offset=".38" stop-color="#332c36"/><stop offset=".75" stop-color="#85808a"/><stop offset="1" stop-color="#cbc6cf"/></radialGradient><radialGradient id="velo"><stop offset=".2" stop-color="#160810" stop-opacity=".3"/><stop offset="1" stop-color="#160810" stop-opacity=".48"/></radialGradient><clipPath id="cd"><circle cx="150" cy="150" r="148"/></clipPath></defs><circle cx="150" cy="150" r="150" fill="#f6f2f4"/><circle cx="150" cy="150" r="148" fill="url(#perla)"/><g class="cara"><image id="cara" x="2" y="2" width="296" height="296" preserveAspectRatio="xMidYMid slice" clip-path="url(#cd)"/><circle cx="150" cy="150" r="148" fill="url(#velo)"/></g><g class="lisa"><g fill="none" stroke="#2a1220"><circle cx="150" cy="150" r="140" stroke-width="1.1"/><circle cx="150" cy="150" r="42" stroke-width="1.1"/></g></g><g class="lisa buje"><circle cx="150" cy="150" r="30" fill="url(#buje)"/><path d="M164.0,150.0L177.0,150.0M162.9,155.4L174.9,160.3M159.9,159.9L169.1,169.1M155.4,162.9L160.3,174.9M150.0,164.0L150.0,177.0M144.6,162.9L139.7,174.9M140.1,159.9L130.9,169.1M137.1,155.4L125.1,160.3M136.0,150.0L123.0,150.0M137.1,144.6L125.1,139.7M140.1,140.1L130.9,130.9M144.6,137.1L139.7,125.1M150.0,136.0L150.0,123.0M155.4,137.1L160.3,125.1M159.9,140.1L169.1,130.9M162.9,144.6L174.9,139.7" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/><circle cx="150" cy="150" r="12" fill="#1a0c15"/><circle cx="150" cy="150" r="30" fill="none" stroke="#fff" stroke-opacity=".6"/></g><g class="lisa"><path fill="#2a1220" transform="translate(236 188) scale(0.12)" d="M0,-50C5,-14 14,-5 50,0C14,5 5,14 0,50C-5,14 -14,5 -50,0C-14,-5 -5,-14 0,-50Z"/><path fill="#2a1220" transform="translate(248 183) scale(0.06)" d="M0,-50C5,-14 14,-5 50,0C14,5 5,14 0,50C-5,14 -14,5 -50,0C-14,-5 -5,-14 0,-50Z"/><g id="tit"></g></g></svg></div><div><div id="now"></div><div id="nowa"></div></div><button id="comparte" aria-label="Compartir la canción"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.500M7.800 7.500L12 3.300l4.200 4.200M8 10.500H5.500v10h13v-10H16"/></svg></button><button id="nowf" class="fav"></button><button id="ml" class="mb" aria-label="Ver la letra" hidden>🎤</button><button id="mplay" class="mb" aria-label="Reproducir"><svg width="30" height="30" viewBox="0 0 24 24"><path id="mico" d="M7 4v16l13-8z"/></svg></button><button id="mnext" class="mb" aria-label="Siguiente"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M15.5 5H18v14h-2.5zM5 5v14l9.5-7z"/></svg></button><button id="mx" class="mb" aria-label="Cerrar reproductor"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button id="open" aria-label="Abrir el reproductor"></button></div>
@@ -337,7 +343,7 @@ const sort=()=>songs.sort((a,b)=>a.title.localeCompare(b.title,'es'));
 
 // Miniatura: la portada; si la canción no tiene, su bola de discoteca
 const pic=(x,s)=>{x.classList.toggle('foto',!!s.thumb);x.style.backgroundImage=s.thumb?'url(data:image/webp;base64,'+s.thumb+')':'url(b'+(s.mini||0)+'.webp)';return x};
-addEventListener('scroll',()=>document.body.classList.toggle('baja',scrollY>220),{passive:true});
+addEventListener('scroll',()=>{const h=document.querySelector('header').offsetHeight;document.body.classList.toggle('baja',scrollY>(h?h-parseFloat(getComputedStyle($('nav')).top)-1:220))},{passive:true});
 // Cabecera: tus títulos escritos a mano en diez huecos [x, y, ancho] (en % del ancho). Si hay más de diez, salen otros cada vez que se abre
 const HUECOS=[[4.3,13.2,18],[24.800,12.800,22.500],[47.900,14.900,36],[69,49.600,19],[41,19.800,30],[50.400,53.300,17],[5.100,57.100,19],[28.200,59.300,18],[48,61,29.500],[76.500,57.100,22]];
 let mano='';
