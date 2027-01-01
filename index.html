@@ -94,7 +94,7 @@ dialog::backdrop{background:#000a}
 #lx{position:absolute;left:12px;top:calc(var(--top) + var(--aire) + 14px);min-height:44px;padding:0 16px 0 12px;border-radius:99px;background:#f0d5e6f2;color:#2a1220;font-size:18px;font-weight:600}
 .qtop{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center}
 .qtop #qx{grid-area:1/1;justify-self:start}.qtop h3{grid-area:1/2}
-#ll{position:relative;flex:1;min-height:0;overflow:auto;padding:16px 20px 45vh;-webkit-mask:linear-gradient(#0000,#000 22px)}
+#ll{position:relative;flex:1;min-height:0;overflow:auto;padding:16px 20px 45vh;-webkit-mask:linear-gradient(#0000,#000 22px,#000 calc(100% - 28px),#0000)}
 #ll button,#ll p{display:block;width:100%;margin:0;padding:8px 4px;text-align:left;font:700 26px/1.25 Titulos,sans-serif;letter-spacing:-.3px;color:#26101f}
 /* La frase crece con transform: no mueve a las demás y va suave */
 #ll button{width:fit-content;max-width:88%;opacity:.5;transform-origin:0 50%;transition:transform .5s cubic-bezier(.25,.8,.3,1),color .35s,opacity .35s}
@@ -106,7 +106,13 @@ dialog::backdrop{background:#000a}
 @keyframes traza{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 #ll p{font-size:22px;padding:4px}
 #ll p.note{font:16px/1.35 -apple-system,system-ui,sans-serif;letter-spacing:0;color:#6b3f59;padding-bottom:14px}
-#lp{position:absolute;right:20px;bottom:calc(env(safe-area-inset-bottom) + 20px);width:68px;height:68px;border-radius:50%;background:#26101f;color:#fff;display:grid;place-items:center;box-shadow:0 4px 18px #26101f55}
+/* Mismos controles que en el reproductor, en tinta sobre el papel */
+#lpie{flex:none;padding:4px 26px calc(env(safe-area-inset-bottom) + 14px);color:#26101f}
+#lpie .ctl{width:100%;margin:0 auto 4px}
+#lpie .ctl .mode,#lpie .time{color:#26101fb3}
+#lpie .ctl .mode.on{color:#b3125f}
+.ctl #lp{width:78px;height:78px;background:#26101f;color:#fff}
+#ls{--t:#26101f;--r:#26101f38;--z:#d6488a}
 li.on{background:var(--card)}
 .song,.artist{display:flex;align-items:center;gap:15px;width:100%;padding:9px 10px;text-align:left}
 .song>div,.artist>div{flex:1;min-width:0}
@@ -153,9 +159,9 @@ footer{position:fixed;z-index:3;bottom:0;left:0;right:0;background:#17151d;borde
 #now{font:800 23px/1.15 Titulos,sans-serif;letter-spacing:-.4px}
 #now,#nowa{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #nowa{color:var(--soft);font-size:16px}
-#seek{display:block;flex:1;min-width:0;height:34px;margin:0;-webkit-appearance:none;appearance:none;background:none}
-#seek::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#f6aac800 var(--a,0%),#f6aac8 var(--a,0%) var(--b,0%),#f6aac800 var(--b,0%)),linear-gradient(90deg,#fff var(--p,0%),#ffffff38 var(--p,0%))}
-#seek::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6px;border-radius:50%;background:#fff}
+#seek,#ls{display:block;flex:1;min-width:0;height:34px;margin:0;-webkit-appearance:none;appearance:none;background:none}
+#seek::-webkit-slider-runnable-track,#ls::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#0000 var(--a,0%),var(--z,#f6aac8) var(--a,0%) var(--b,0%),#0000 var(--b,0%)),linear-gradient(90deg,var(--t,#fff) var(--p,0%),var(--r,#ffffff38) var(--p,0%))}
+#seek::-webkit-slider-thumb,#ls::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6px;border-radius:50%;background:var(--t,#fff)}
 .time{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}
 .time span{min-width:34px}
 .time span:last-child{text-align:right}
@@ -316,7 +322,7 @@ body.abierto{overflow:hidden}
 </footer>
 <div id="toast" role="status" hidden></div>
 <dialog id="qd" aria-labelledby="qh"><div class="qtop"><h3 id="qh" tabindex="-1" autofocus style="outline:0">Cola</h3><button id="qx">‹ Volver</button></div><div id="ql"></div></dialog>
-<dialog id="ld" aria-labelledby="lh"><div class="ltop"><div><h2 id="lh" tabindex="-1" autofocus></h2><p id="la"></p></div></div><button id="lx">‹ Volver</button><div class="vs" role="group" aria-label="Versión" hidden><button type="button">Karaoke</button><button type="button">Original</button></div><div id="ll"></div><button id="lp" aria-label="Reproducir"><svg width="38" height="38" viewBox="0 0 24 24"><path id="lico" d="M7 4v16l13-8z"/></svg></button></dialog>
+<dialog id="ld" aria-labelledby="lh"><div class="ltop"><div><h2 id="lh" tabindex="-1" autofocus></h2><p id="la"></p></div></div><button id="lx">‹ Volver</button><div class="vs" role="group" aria-label="Versión" hidden><button type="button">Karaoke</button><button type="button">Original</button></div><div id="ll"></div><div id="lpie"></div></dialog>
 <audio id="au" preload="auto"></audio>
 <script>
 const $=i=>document.getElementById(i), au=$('au');
@@ -472,6 +478,11 @@ function di(t,sub,tipo='mal',v=0,mini){
   $('msg').replaceChildren(el('b','',t),' ',...(sub?[el('span','',sub)]:[]));
   if(tipo==='ok') ta=setTimeout(()=>di(),9000);
 }
+// La letra lleva los mismos controles que el reproductor: una copia que pulsa los de verdad y se pinta a la vez
+const ESP={play:'lp',ico:'lico',mix:'lmix',rep:'lrep',prev:'lprev',next:'lnext',seek:'ls',cur:'lcur',dur:'ldur'};
+for(const q of ['.ctl','.time']){const c=$('player').querySelector(q).cloneNode(true);for(const e of c.querySelectorAll('[id]'))e.id=ESP[e.id];$('lpie').append(c)}
+for(const i of ['mix','rep','prev','next']) $(ESP[i]).onclick=()=>$(i).click();
+const modos=()=>{for(const i of ['mix','rep']){const o=$(i).classList.contains('on');$(ESP[i]).classList.toggle('on',o);$(ESP[i]).setAttribute('aria-pressed',o)}};
 // Letra: líneas [segundo, texto]; sin segundo, se lee entera y no avanza sola
 const aro=el('span'); aro.id=aro.className='aro'; aro.setAttribute('aria-hidden','true');
 {const o=d=>'<path pathLength="1" vector-effect="non-scaling-stroke" d="'+d+'"/>';
@@ -479,7 +490,7 @@ aro.innerHTML='<svg viewBox="0 0 300 100" preserveAspectRatio="none">'+o('M285,2
 // Deslizar hacia abajo cierra: desde la parte de arriba siempre; desde la lista, solo si ya está arriba del todo
 function desliza(d,l){
   let x0=null,y0=null,dy=0,va=false; const fin=()=>{d.style.transform='';if(va&&dy>90)d.close();y0=null;va=false;dy=0};
-  d.addEventListener('touchstart',e=>{const t=e.touches[0];va=false;dy=0;y0=e.touches.length>1||(l.contains(e.target)&&l.scrollTop>0)?null:t.clientY;x0=t.clientX},{passive:true});
+  d.addEventListener('touchstart',e=>{const t=e.touches[0];va=false;dy=0;y0=e.touches.length>1||e.target.type==='range'||(l.contains(e.target)&&l.scrollTop>0)?null:t.clientY;x0=t.clientX},{passive:true});
   d.addEventListener('touchmove',e=>{
     if(y0==null) return; const t=e.touches[0]; dy=t.clientY-y0;
     if(!va){if(Math.abs(dy)<8&&Math.abs(t.clientX-x0)<8)return; if(dy<=0||Math.abs(t.clientX-x0)>dy){y0=null;return} va=true}
@@ -735,7 +746,7 @@ function showLoop(){
   const d=au.duration||1, b=$('loop'), pc=t=>Math.min(100,100*t/d)+'%';
   b.textContent=A==null?'Repetir un trozo':B==null?'Marca el final (desde '+fmt(A)+')':'Repitiendo '+fmt(A)+' – '+fmt(B)+'  ✕';
   b.className=A==null?'':'on';
-  $('seek').style.setProperty('--a',A==null?'0%':pc(A)); $('seek').style.setProperty('--b',A==null?'0%':pc(B==null?A+d*.012:B));
+  for(const i of ['seek','ls']){$(i).style.setProperty('--a',A==null?'0%':pc(A));$(i).style.setProperty('--b',A==null?'0%':pc(B==null?A+d*.012:B))}
 }
 $('loop').onclick=()=>{
   const t=au.currentTime;
@@ -818,9 +829,9 @@ $('login').onsubmit=async e=>{
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){sync();awake()}});
 addEventListener('online',sync);
 $('play').onclick=toggle; $('next').onclick=()=>step(1); $('prev').onclick=prev;
-const showMix=()=>{$('mix').classList.toggle('on',mix);$('mix').setAttribute('aria-pressed',mix)};
+const showMix=()=>{$('mix').classList.toggle('on',mix);$('mix').setAttribute('aria-pressed',mix);modos()};
 $('mix').onclick=()=>{mix=!mix;order=[];localStorage.setItem('mix',mix?1:0);showMix();showCola()}; showMix();
-$('rep').onclick=()=>{repeat=!repeat;$('rep').classList.toggle('on',repeat);$('rep').setAttribute('aria-pressed',repeat)};
+$('rep').onclick=()=>{repeat=!repeat;$('rep').classList.toggle('on',repeat);$('rep').setAttribute('aria-pressed',repeat);modos()};
 au.onended=()=>{if(B!=null){au.currentTime=A;au.play()}else if(repeat){au.currentTime=0;au.play()}else step(1)};
 au.onplay=au.onpause=()=>{
   document.body.classList.toggle('playing',!au.paused); if(au.paused) remember();
@@ -834,13 +845,15 @@ au.ontimeupdate=au.onloadedmetadata=e=>{
   if(B!=null&&au.currentTime>=B) au.currentTime=A;
   oye();
   if(!au.paused&&Math.abs(au.currentTime-saved)>3){saved=au.currentTime;remember()}
-  $('dur').textContent=fmt(au.duration); if(dragging) return;
-  $('cur').textContent=fmt(au.currentTime); follow();
-  $('seek').max=isFinite(au.duration)?au.duration:1; $('seek').value=au.currentTime; bar();
+  $('dur').textContent=$('ldur').textContent=fmt(au.duration); if(dragging) return;
+  $('cur').textContent=$('lcur').textContent=fmt(au.currentTime); follow();
+  for(const i of ['seek','ls']){$(i).max=isFinite(au.duration)?au.duration:1;$(i).value=au.currentTime} bar();
 };
-const bar=()=>{for(const i of ['seek','line'])$(i).style.setProperty('--p',100*$('seek').value/$('seek').max+'%')};
-$('seek').oninput=()=>{bar();dragging=true;$('cur').textContent=fmt(+$('seek').value)};
-$('seek').onchange=()=>{au.currentTime=+$('seek').value;dragging=false};
+const bar=()=>{for(const i of ['seek','ls','line'])$(i).style.setProperty('--p',100*$('seek').value/$('seek').max+'%')};
+for(const i of ['seek','ls']){
+  $(i).oninput=()=>{const v=$(i).value;$('seek').value=$('ls').value=v;bar();dragging=true;$('cur').textContent=$('lcur').textContent=fmt(+v)};
+  $(i).onchange=()=>{au.currentTime=+$(i).value;dragging=false;touched=1;follow()};
+}
 if('mediaSession' in navigator) for(const [k,f] of [['play',()=>au.play()],['pause',()=>au.pause()],['nexttrack',()=>step(1)],['previoustrack',prev]]) navigator.mediaSession.setActionHandler(k,f);
 
 const open=indexedDB.open('sandroneta',1);
